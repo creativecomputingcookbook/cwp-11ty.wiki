@@ -26,6 +26,14 @@ meta:
 ---
 ```
 
+### How to specify an "array"
+
+* Empty array: `[]`
+* Array with one item: `['Item']`
+* Array with two items: `['Item 1', 'Item 2']`
+
+so on so forth.
+
 ### `title`
 
 Title of the page, in proper casing. This will be displayed on the top of the page.
