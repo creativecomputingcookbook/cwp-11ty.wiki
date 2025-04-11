@@ -92,6 +92,16 @@ Text for the right side (Markdown allowed)
 </step>
 ```
 
+### Inline code
+
+Same as most Markdown setups:
+
+    `inline code`
+
+Looks like `inline code`.
+
+There is no highlighting. Use that if you want to refer to a variable or a line of code inside standard text.
+
 ### Code blocks
 
 In most Markdown setups (like Discord) you can specify a language in a code block, like this:
