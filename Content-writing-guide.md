@@ -118,6 +118,16 @@ There are some extra options here:
 * If a forward slash is added after the specified language (eg. `arduino/`), then line numbers will be added before each line.
 * If some range of line numbers is added after the slash (eg. `arduino/5-10`), then on top of the line numbers, the specified lines will be highlighted in yellow.
 
+**Updated April 11:** if the code contains any statement that contains angle brackets (like `import <Servo.h>`) then you must use
+
+```html
+<syntax-highlight language="arduino">
+code here...
+</syntax-highlight>
+```
+
+The extra options above can be specified in the `language` property.
+
 ## Upload your changes
 
 If you are familiar with Git, try to group your recent changes in one commit.
