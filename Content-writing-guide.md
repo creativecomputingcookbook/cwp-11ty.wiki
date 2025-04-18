@@ -18,6 +18,7 @@ At the front of each markdown file is the [front matter](https://www.11ty.dev/do
 ---
 title: 'Servo Motor'
 tags: ['test2', 'test3']
+shortDesc: 'An interactive art installation'
 related: ['Corporate in Red']
 thumbnail: '/images/servo.png'
 meta:
@@ -42,13 +43,17 @@ Title of the page, in proper casing. This will be displayed on the top of the pa
 
 An array of tags. Each tag should be in proper casing. Note that `Builds` and `Foundations` tags are implied from the directory and thus should not be specified again. This is used for the filters on the home page.
 
+### `shortDesc`
+
+**Added April 18:** A short description to be shown in card items (home, "related pages", section, etc.), under the page title. It should be *short*, preferably less than 5 words or so.
+
 ### `related`
 
 An array of `title`s of related pages, which is displayed at the bottom. This can be empty. Note that each item must exactly match the `title` property of the front matter of the pages you want to link to.
 
 ### `thumbnail`
 
-A path to an image. This is displayed under the title in the page, and as part of the page's card item on other pages (home, "related pages" section, etc.) This can be either:
+A path to an image (gif is an image, mp4 is not). This is displayed under the title in the page, and as part of the page's card item on other pages (home, "related pages" section, etc.) This can be either:
 
 * A path relative to `/src/` if you choose to upload the image onto the repository, or
 * Any arbitrary URL that links to an image, as long as it is accessible to the public (put your URL in your browser's incognito mode to check).
@@ -138,9 +143,26 @@ code here...
 
 The extra options above can be specified in the `language` property.
 
+### Arduino-Trinket split
+
+**Added April 18.**
+
+```html
+<arduino-trinket-split>
+    <div slot="arduino">
+    Arduino content here...
+    </div>
+    <div slot="trinket">
+    Trinket content here...
+    </div>
+</arduino-trinket-split>
+```
+
+Only shows the relevant section depending on the value of the toggle above. You could use multiple of them on the same page, and things that are shared across the two should be outside of this component.
+
 ## Upload your changes
 
-If you are familiar with Git, try to group your recent changes in one commit.
+If you are familiar with Git, try to group your recent changes in one commit. The current workflow is to push to your fork and then ask me to merge them; this workflow is not ideal and certainly will be changed in the future.
 
 If you are not familiar with Git, you should learn (it is pretty much a prerequisite for any serious computer science work :) you can play with [Oh My Git!](https://blinry.itch.io/oh-my-git), I've heard it's a good intro to Git)... Jokes aside, here's what you can do:
 
@@ -151,6 +173,15 @@ If you are not familiar with Git, you should learn (it is pretty much a prerequi
 
 ## Check
 
-Wait a few minutes, then go to https://creativecomputingcookbook.github.io/cwp-11ty/. Your page should be in the prescribed category.
+Wait <del>a few minutes</del> for me to manually merge your changes, then go to https://creativecomputingcookbook.github.io/cwp-11ty/. Your page should be in the prescribed category.
 
 Don't hesitate to talk to me if anything is not working as expected, I can point you to the right direction.
+
+## ASIDE: how to convert mp4 to gif
+
+1. https://ezgif.com/video-to-gif
+2. After uploading, set end time to 60, size to 540xAUTO, and frame rate to 5. Hit convert.
+3. Press "Frames" and remove the title card by hitting skip on all such frames (because it's rather pointless if it's used as thumbnail). Hit "Make a GIF!"
+4. Press "Crop" and set the size to 4:3, then click & drag to select. Make sure the person is centered. The height can be the full height of the image. Hit crop.
+5. Press "Optimize" and hit optimize.
+6. Save.
