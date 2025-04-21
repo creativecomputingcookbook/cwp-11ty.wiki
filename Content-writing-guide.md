@@ -143,6 +143,36 @@ code here...
 
 The extra options above can be specified in the `language` property.
 
+### Parsons (optional)
+**Added April 21st.**
+
+Note : This component will not be required for every markdown page.
+The Parsons Problems component allows you to create interactive code rearrangement exercises where learners must place code blocks in the correct order.
+
+Basic Usage:
+
+```html
+<script>
+    var initial = 
+        `// Your original code here...
+         // For example: 
+        void setup() {
+            pinMode(LED_BUILTIN, OUTPUT);
+        }
+        void loop() {
+            digitalWrite(LED_BUILTIN, HIGH);
+            delay(1000);
+            digitalWrite(LED_BUILTIN, LOW);
+            delay(1000);
+        }`;
+</script>
+<parsons></parsons>
+```
+The component will automatically:
+1. Parse your code in logical blocks
+2. Shuffle the blocks
+3. Present them as an interactive drag-and-drop interface
+
 ### Arduino-Trinket split
 
 **Added April 18.**
