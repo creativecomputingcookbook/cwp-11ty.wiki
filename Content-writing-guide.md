@@ -147,6 +147,7 @@ The extra options above can be specified in the `language` property.
 **Added April 21st.**
 
 Note : This component will not be required for every markdown page.
+
 The Parsons Problems component allows you to create interactive code rearrangement exercises where learners must place code blocks in the correct order.
 
 Basic Usage:
