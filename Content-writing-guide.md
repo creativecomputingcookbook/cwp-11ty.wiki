@@ -58,6 +58,8 @@ A path to an image (gif is an image, mp4 is not). This is displayed under the ti
 * A path relative to `/src/` if you choose to upload the image onto the repository, or
 * Any arbitrary URL that links to an image, as long as it is accessible to the public (put your URL in your browser's incognito mode to check).
 
+**Edited May 6:** This is **mandatory** and cannot be left empty!
+
 ### `meta`
 
 `desc` can just be a one-line summary of the page. It is not displayed on the page itself, instead it will be shown when someone shares the page on social media. This is optional.
