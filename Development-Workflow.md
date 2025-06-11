@@ -1,0 +1,1 @@
+This page describes the workflow for working on the Creative Computing Cookbook Project and submitting development changes and updates. 
