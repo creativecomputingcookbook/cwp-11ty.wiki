@@ -1,3 +1,5 @@
+This page describes the workflow for creating content for the Creative Computing Cookbook project. 
+
 See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/4738429bb4144fc911816be544f897985b961933/src/foundations/servo.md) for a minimal example. Switch to "Code" view (or download) to get the markdown code.
 
 Please clone or download the repository and edit locally; don't edit directly on GitHub.
