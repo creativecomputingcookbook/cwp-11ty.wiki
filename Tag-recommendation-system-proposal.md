@@ -6,7 +6,7 @@ All approaches can be extended to multiple versions of recommendations; this can
 
 ## Serving recommended tags
 
-The following approaches:
+The approaches are really ordered in decreasing frequency of tag updates.
 
 ### Host an API
 
