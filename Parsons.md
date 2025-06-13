@@ -1,4 +1,4 @@
-We use [js-parsons](https://js-parsons.github.io/). There is no documentation.
+We use [js-parsons](https://js-parsons.github.io/). There is no documentation, but examples on that website could also be helpful.
 
 The current implementation is that each line is a block. Also "distractors" are permitted.
 
