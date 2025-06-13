@@ -12,7 +12,7 @@ The approaches are really ordered in decreasing frequency of tag updates.
 
 Host an API to expose recommended tags as a JSON.
 
-**Pro:** this is the conventional way of doing it, and it allows using interfaces for managing recommended tags.
+**Pro:** allows using interfaces for managing recommended tags. No visible history.
 
 **Con:** cost, which is difficult to evaluate due to usage fluctuations.
 
@@ -22,7 +22,7 @@ Host an API to expose recommended tags as a JSON.
 
 Allow each implementation to expose their tags as a JSON (which can be generated in the build process). The reference (or indev?) implementation should enable such.
 
-**Pro:** no cost (beyond what is needed to host the reference implementation). Uses existing interface to manage tags.
+**Pro:** no cost (beyond what is needed to host the reference implementation). Uses existing interface to manage tags. No visible history.
 
 **Con:** limits what tags can be used in the reference implementation if it is used in public (as the recommendations will affect all other implementations that source tags from it).
 
