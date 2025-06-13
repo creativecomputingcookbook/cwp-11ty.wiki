@@ -9,4 +9,9 @@ This page describes the development tools you need and the steps for setting the
 
 ## Google Firestore setup
 
-(TODO)
+This is for the `dynamic` branch.
+
+1. If you started with the `main` branch, you will need to `npm i` again only on the first time you switch to the `dynamic` branch.
+2. Download the authentication file from the Slack chat (it is in a DM). **Do not upload it to the repository!!!** These credentials only allow you to read the database, not modify it.
+3. Define `GOOGLE_APPLICATION_CREDENTIALS` environment variable to be the absolute path to the above file. See [here](https://cloud.google.com/firestore/native/docs/create-database-server-client-library#set_up_authentication).
+4. `npx @11ty/eleventy --serve`
