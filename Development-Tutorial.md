@@ -11,7 +11,7 @@ WebC (which is what 11ty recommends now) stands for "web components." This is pr
 
 ## Directory structure
 
-* The `_data` folder is for [global data files](https://www.11ty.dev/docs/data-global/). In the summer, [JavaScript data files](https://www.11ty.dev/docs/data-js/) would be needed to deal with the document database (for tags and page content).
+* The `_data` folder is for [global data files](https://www.11ty.dev/docs/data-global/). In the (near!) future, [JavaScript data files](https://www.11ty.dev/docs/data-js/) would be needed to deal with the document database (for tags and page content, the latter being already in the `dynamic` branch).
 * The `_includes` folder is for dependencies for building pages. It has two subfolders:
   * The `components` folder includes, well, components. Each component resembles HTML components, as intended. As defined [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/e8da04b2da6e0acccc15a13798ada5be32e94876/.eleventy.js#L13), every webc file defined here are available to other pages as components, so if you have `example.webc` there, then you can use `<example></example>` elsewhere. See [here](https://www.11ty.dev/docs/languages/webc/#html-only-components).
   * The `layouts` folder includes, well, layouts. Each page can inherit another layout by defining it in the front matter. Similarly, each layout can also inherit another layout.
@@ -40,13 +40,13 @@ Notable places where Alpine.js used here are:
 
 ## CSS
 
-We use [TailwindCSS](https://tailwindcss.com). Knock yourself out with those class names...
+We use [TailwindCSS](https://tailwindcss.com). Knock yourself out with those class names... (Don't you hate how many class names they'd put on one element now?)
 
 ## Tasks
 
 What needs to be done, in order, is:
 
-1. While inheriting `_layouts/base.webc`, build the layouts with purely HTML components, according to Figma specifications. For this step you only need to fill in the components with sample properties, but remember to describe what logic, if any, is required for each component! You can create a dummy page that inherits the layout to test it.
-2. Determine what the variables are in the layout, then structure the database so that it supplies those variables.
-3. Add WebC logic into the page. (If basic if-else-for is not enough, a [render function](https://www.11ty.dev/docs/languages/webc/#using-java-script-to-generate-content) would be helpful.)
-4. Modify `page.webc` so that it applies the correct layout to each page in the database. [Computed Data](https://www.11ty.dev/docs/data-computed/) will be very useful here.
+1. While inheriting `_layouts/base.webc`, build the layouts with purely HTML components, according to Figma specifications. For this step you only need to fill in the components with sample properties, but remember to document what logic, if any, is required for each component! You can create a dummy page that inherits the layout to test it.
+2. Determine what the variables are in each layout, then structure the database so that it supplies those variables.
+3. Add WebC and Alpine.js logic into the layouts. (If basic if-else-for is not enough, a [render function](https://www.11ty.dev/docs/languages/webc/#using-java-script-to-generate-content) would be helpful.)
+4. Modify `page.webc` so that it applies the correct layout and variables to each page in the database. [Computed Data](https://www.11ty.dev/docs/data-computed/) will be very useful here.
