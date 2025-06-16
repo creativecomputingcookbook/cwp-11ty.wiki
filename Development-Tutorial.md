@@ -17,7 +17,7 @@ WebC (which is what 11ty recommends now) stands for "web components." This is pr
   * The `layouts` folder includes, well, [layouts](https://www.11ty.dev/docs/layouts/). Each page can inherit another layout by defining it in the front matter. Similarly, each layout can also inherit another layout. The inheritance is done through the "content" variable.
 * `lib` is for script dependencies. Currently there are dependencies for the Parsons problem and the syntax highlighting components for code. You should not need to touch it other than for improving the Parsons problem, but that's not relevant to 11ty.
 * `styles` is for stylesheets. By the way, you can use stylesheets in components as well, and they will be [bundled in the output](https://www.11ty.dev/docs/languages/webc/#css-and-js-bundler-mode).
-* `main.js` initializes [Alpine.dev](https://alpinejs.org); `parsons.js` is the main script for the Parsons problem.
+* `main.js` initializes [Alpine.js](https://alpinejs.dev); `parsons.js` is the main script for the Parsons problem.
 * The two Markdown files are, well, pages.
 
 ## Database-driven pagination
