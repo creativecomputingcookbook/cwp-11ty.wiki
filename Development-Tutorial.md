@@ -2,7 +2,7 @@ A quick reference of what to do and where to find resources:
 
 ## Quick Start
 
-I originally used [11st-starter-kit](https://codeberg.org/stefanfrede/11st-starter-kit/). You can try playing with it to get a general sense of how the implementation works. We have to deviate from it a bit (due to its use of an old 11ty version, and it took me a while to fix some of the remaining issues because of the dependency mess of the JavaScript ecosystem), but you can play with it as a quick primer for our stack: WebC, Alpine.js, and TailwindCSS.
+I originally used [11st-starter-kit](https://codeberg.org/stefanfrede/11st-starter-kit/). We have to deviate from it a bit (due to its use of an old 11ty version, and it took me a while to fix some of the remaining issues because of the dependency mess of the JavaScript ecosystem), but you can play with it as a quick primer for our stack: 11ty with WebC, Alpine.js, and TailwindCSS.
 
 WebC (which is what 11ty recommends now) stands for "web components." This is probably why it seems familiar to React developers. See [here](https://www.11ty.dev/docs/languages/webc/) for 11ty's documentation, but do note that it doesn't discuss many edge cases and, in some situations, you will need to do some research in their GitHub issues (they do have bugs that they have not fixed!). When in doubt, feel free to shout in their Discord as well.
 
