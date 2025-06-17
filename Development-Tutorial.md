@@ -7,7 +7,7 @@ I originally used [11st-starter-kit](https://codeberg.org/stefanfrede/11st-start
 WebC (which is what 11ty recommends now) stands for "web components." This is probably why it seems familiar to React developers. See [here](https://www.11ty.dev/docs/languages/webc/) for 11ty's documentation, but do note that it doesn't discuss many edge cases and, in some situations, you will need to do some research in their GitHub issues (they do have bugs that they have not fixed!). When in doubt, feel free to shout in their Discord as well.
 
 > [!WARNING]
-> You **should not** use any other templating language in this implementation, other than WebC, Markdown and HTML.
+> You **should not** use any other templating language in this implementation, other than WebC, Markdown and HTML. Unexpected behaviour could happen (most notably, it might reinterpret what you wrote as WebC again)!
 
 ## Directory structure
 
