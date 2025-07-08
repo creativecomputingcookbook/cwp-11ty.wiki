@@ -54,14 +54,66 @@ void loop() {
 }
 ```
 
-### Input to output
+## Combinations
 
-Create a sample input with two different values and a sample output with two different values. The values should NOT match each other.
+In general we should not give away the answer via variable names.
 
-I struggle to understand the difference between "Combining Code for Input and Output" and "Mapping a Spectrum of One thing to another". I suppose one involves discrete values and the other one continuous?
+Assume the following blocks exist in all cases:
 
-## Tilt Sensor
+```
+#define INPUT_PIN 9
+```
+```
+#define OUTPUT_PIN 10
+```
+```
+void setup() {
+  Serial.begin(9600);
+  pinMode(INPUT_PIN, INPUT)
+```
+```
+}
 
-Here we can consider blocks of code.
+void loop() {
+```
+```
+} // after loop()
+```
 
-TODO...
+### Potentiometer
+
+```
+#define INPUT_PIN A0 // analog pin!
+```
+
+### Tilt Sensor
+
+
+### Ultrasonic Sensor
+
+The trigger will just be called trigger, there's no other way around.
+
+```
+#define TRIG_PIN 11
+```
+```
+  pinMode(TRIG_PIN, OUTPUT) // in setup
+```
+
+
+### Angular servo
+
+
+```
+#include <Servo.h>
+Servo myServo;
+```
+
+### LED strip
+
+```
+#include <Adafruit_NeoPixel.h>
+```
+```
+int brightness = 50;
+```
