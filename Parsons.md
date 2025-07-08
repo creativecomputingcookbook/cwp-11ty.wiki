@@ -60,60 +60,88 @@ In general we should not give away the answer via variable names.
 
 Assume the following blocks exist in all cases:
 
+```c
+const int INPUT_PIN = 9;
+const int OUTPUT_PIN = 10;
+int input_val = 0
 ```
-#define INPUT_PIN 9
-```
-```
-#define OUTPUT_PIN 10
-```
-```
+```c
 void setup() {
   Serial.begin(9600);
   pinMode(INPUT_PIN, INPUT)
 ```
-```
+```c
 }
 
 void loop() {
 ```
-```
+```c
 } // after loop()
 ```
 
 ### Potentiometer
 
+Note that this is analog. In variables:
+
+```c
+const int INPUT_PIN = A0;
 ```
-#define INPUT_PIN A0 // analog pin!
+
+In loop:
+
+```c
+  input_val = analogRead(POT_PIN);
 ```
 
 ### Tilt Sensor
 
+In loop:
+
+```c
+  input_val = digitalRead(INPUT_PIN);
+```
 
 ### Ultrasonic Sensor
 
 The trigger will just be called trigger, there's no other way around.
 
-```
-#define TRIG_PIN 11
-```
-```
-  pinMode(TRIG_PIN, OUTPUT) // in setup
+In variables:
+```c
+const int TRIG_PIN = 11;
 ```
 
+In setup:
+```c
+  pinMode(TRIG_PIN, OUTPUT);
+```
 
 ### Angular servo
 
+In variables:
 
-```
+```c
 #include <Servo.h>
 Servo myServo;
 ```
 
+In loop, for 2-state inputs:
+
+```c
+  if (input_val == HIGH) {
+    myServo.write(180);
+  }
+  else {
+    myServo.write(0);
+  }
+```
+
+TODO: in loop, for continuous inputs
+
 ### LED strip
 
-```
+```c
 #include <Adafruit_NeoPixel.h>
 ```
-```
+```c
 int brightness = 50;
 ```
