@@ -30,7 +30,7 @@ Code comments are removed from code blocks and placed in tooltips when dragging 
 
 ## Constructing a Parsons problem
 
-(This part is probably outdated and has not been reviewed again.)
+(This part is non-technical, probably outdated, and has not been reviewed again.)
 
 ### Basics
 
