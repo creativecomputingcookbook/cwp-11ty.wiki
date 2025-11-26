@@ -22,7 +22,7 @@ would result in lines 1 and 2 in one block, and line 3 in the other.
 
 ### Multiple choice toggle
 
-For toggles, the syntax is $$toggle::(first choice)::(subsequent choices)::(...)$$; the first choice MUST be the correct answer. The choices are shuffled for users on display. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/77d6835f9c1ccaedae531b40da6d801edb880961/src/parsons-test.md?plain=1#L207) for an example.
+For toggles, the syntax is `$$toggle::(first choice)::(subsequent choices)::(...)$$`; the first choice MUST be the correct answer. The choices are shuffled for users on display. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/77d6835f9c1ccaedae531b40da6d801edb880961/src/parsons-test.md?plain=1#L207) for an example.
 
 ### Comments
 
