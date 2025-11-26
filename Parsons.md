@@ -1,10 +1,6 @@
-We use [js-parsons](https://js-parsons.github.io/). There is no documentation, but examples on that website could also be helpful. Do note that our implementation has been **modified** to allow extra features, but most of it should be backwards compatible.
+We use [js-parsons](https://js-parsons.github.io/). There is no documentation, but examples on that website could also be helpful. Do note that our implementation has been **modified** to allow extra features, but most of it should be backwards compatible. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/77d6835f9c1ccaedae531b40da6d801edb880961/src/parsons-test.md?plain=1) for some examples.
 
-(The current implementation is that each line is a block. Also "distractors" are permitted.)
-
-(There are no multi-line blocks yet, but it should be technically possible and you do not need worry about the implementation if it is necessary.)
-
-(There are no immovable blocks and I am not confident about implementation, but I could try.)
+There are no immovable blocks yet.
 
 The default setting in the pages requires users to also drag the code to the correct indentation. This can be debated.
 
@@ -20,9 +16,11 @@ line 3
 ```
 would result in lines 1 and 2 in one block, and line 3 in the other.
 
+If it is necessary to use the `#distractor` suffix, add it after the last line of the block.
+
 ### Multiple choice toggle
 
-For toggles, the syntax is `$$toggle::(first choice)::(subsequent choices)::(...)$$`; the first choice MUST be the correct answer. The choices are shuffled for users on display. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/77d6835f9c1ccaedae531b40da6d801edb880961/src/parsons-test.md?plain=1#L207) for an example.
+For toggles, the syntax is `$$toggle::correct choice::other incorrect choices::...$$`; the first choice MUST be the correct answer. The choices are shuffled for users on display. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/77d6835f9c1ccaedae531b40da6d801edb880961/src/parsons-test.md?plain=1#L207) for an example.
 
 ### Comments
 
