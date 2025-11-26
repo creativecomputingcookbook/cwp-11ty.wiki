@@ -47,6 +47,6 @@ We use [TailwindCSS](https://tailwindcss.com). Knock yourself out with those cla
 What needs to be done, in order, is:
 
 1. While inheriting `_layouts/base.webc`, build the layouts with purely HTML components, according to Figma specifications. For this step you only need to fill in the components with sample properties, but remember to document what logic, if any, is required for each component! You can create a dummy page that inherits the layout to test it.
-2. Determine what the variables are in each layout, then structure the database so that it supplies those variables.
+2. Determine what the variables are in each layout, then structure the database so that it supplies those variables. (The database already exists, but it may be necessary to continuously improve it.)
 3. Add WebC and Alpine.js logic into the layouts. (If basic if-else-for is not enough, a [render function](https://www.11ty.dev/docs/languages/webc/#using-java-script-to-generate-content) would be helpful.)
 4. Modify `page.webc` so that it applies the correct layout and variables to each page in the database. [Computed Data](https://www.11ty.dev/docs/data-computed/) will be very useful here.
