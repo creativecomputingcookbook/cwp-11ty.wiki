@@ -1,5 +1,5 @@
 > [!WARNING]
-> **This page no longer applies for the summer.**
+> **This page no longer applies after summer 2025.**
 
 This page describes the workflow for creating content for the Creative Computing Cookbook project. 
 
