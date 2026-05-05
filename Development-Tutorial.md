@@ -1,52 +1,88 @@
-A quick reference of what to do (with respect to the frontend stuff), with links to relevant documentation:
+A quick reference for onboarding and frontend development.
 
-## Quick Start
+## What this project uses
 
-I originally used [11st-starter-kit](https://codeberg.org/stefanfrede/11st-starter-kit/). We have to deviate from it a bit (due to its use of an old 11ty version, and it took me a while to fix some of the remaining issues because of the dependency mess of the JavaScript ecosystem), but you can play with it as a quick primer for our stack: 11ty with WebC, Alpine.js, and TailwindCSS.
+- 11ty for static site generation
+- WebC for layouts and components
+- Alpine.js for client-side interactivity
+- Tailwind CSS for styling
 
-WebC (which is what 11ty recommends now) stands for "web components." This is probably why it seems familiar to React developers. See [here](https://www.11ty.dev/docs/languages/webc/) for 11ty's documentation, but do note that it doesn't discuss many edge cases and, in some situations, you will need to do some research in their GitHub issues (they do have bugs that they have not fixed!). When in doubt, feel free to shout in their Discord as well.
+WebC (what 11ty recommends now) stands for "web components." See the docs at https://www.11ty.dev/docs/languages/webc/. Note that WebC has edge cases and the GitHub issues can be helpful when you hit them.
 
 > [!WARNING]
-> You **should not** use any other templating language in this implementation, other than WebC, Markdown and HTML. Unexpected behaviour could happen (most notably, it might reinterpret what you wrote as WebC again)!
+> Do not use other templating languages in this repo besides WebC, Markdown, and HTML. Unexpected behavior can occur when 11ty reinterprets templates.
+
+## Prerequisites
+
+- Node 18, 20, or 22 (see `engines` in [package.json](package.json))
+- npm
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+The 11ty dev server runs on http://localhost:8080.
 
 ## Directory structure
 
-* The `_data` folder is for [global data files](https://www.11ty.dev/docs/data-global/). In the (near!) future, [JavaScript data files](https://www.11ty.dev/docs/data-js/) would be needed to deal with the document database (for tags and page content, the latter being already in the `dynamic` branch).
-* The `_includes` folder is for dependencies for building pages. It has two subfolders:
-  * The `components` folder includes, well, components. Each component resembles HTML components, as intended. As defined [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/e8da04b2da6e0acccc15a13798ada5be32e94876/.eleventy.js#L13), every webc file defined here are available to other pages as components, so if you have `example.webc` there, then you can use `<example></example>` elsewhere. See [here](https://www.11ty.dev/docs/languages/webc/#html-only-components).
-  * The `layouts` folder includes, well, [layouts](https://www.11ty.dev/docs/layouts/). Each page can inherit another layout by defining it in the front matter. Similarly, each layout can also inherit another layout. The inheritance is done through the "content" variable.
-* `lib` is for script dependencies. Currently there are dependencies for the Parsons problem and the syntax highlighting components for code. You should not need to touch it.
-* `styles` is for stylesheets. By the way, you can use stylesheets in components as well, and they will be [bundled in the output](https://www.11ty.dev/docs/languages/webc/#css-and-js-bundler-mode).
-* `main.js` initializes [Alpine.js](https://alpinejs.dev); `parsons.js` is the main script for the Parsons problem.
-* The two Markdown files are, well, pages.
+- `src/` is the site source
+- `src/_includes/components/` WebC components used across pages
+- `src/_includes/layouts/` WebC layouts used in front matter
+- `src/_data/` global data files (navigation, tags, pages, site meta)
+- `src/images/` static images (pass-through copied)
+- `src/styles/` global CSS
+- `src/lib/` third-party JS libraries (Parsons, syntax highlighting)
+- `_site/` build output (do not edit manually)
 
-## Database-driven pagination
+## Data and content flow
 
-`page.webc` shows what is needed for generating pages based on database content. I referred to [this tutorial](https://www.raymondcamden.com/2021/04/15/building-a-database-driven-eleventy-site).
+- Global data lives in `src/_data/`.
+- Page Markdown files (for example [src/about.md](src/about.md)) select a layout in front matter and can render WebC components.
+- Layouts provide the page shell and render content via the `content` variable.
 
-Currently what it does is that for each field (search for `webc:for`), given the type of each field (eg. `webc:if="f.type == 'text'"`), render an element. We'll abandon this template eventually, but you can see how basic webc logic is used here.
+## WebC conventions
 
-## Client-side scripting
+- Components in `src/_includes/components/` are auto-registered.
+- Use `webc:for`, `webc:if`, and `webc:raw` for logic.
+- Avoid other templating syntaxes in `.webc` files.
 
-We use [Alpine.js](https://alpinejs.dev). Their documentation is simple and without gimmicks, so give it a good read. Any component property that is prefixed with `x-` has interactivity handled by it.
+## Alpine.js notes
 
-> [!WARNING]
-> You cannot use shorthand `:` and `@` for properties, they conflict with WebC! You must use the `x-`-prefixed property name in full! 
+- Alpine is initialized in `src/main.js`.
+- Always use full `x-` attributes (`x-on:click`, `x-bind:class`, etc.).
+- Do not use shorthand `@` or `:` because they conflict with WebC.
 
-Notable places where Alpine.js used here are:
+## CSS and Tailwind
 
-* The homepage filter (see [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/dynamic/src/_includes/layouts/home.webc) for handling the selected filters, and [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/e8da04b2da6e0acccc15a13798ada5be32e94876/src/_includes/components/listing-item.webc#L1) for determining what should and should not show)
-* Arduino/Trinket split handling (see [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/dynamic/src/_includes/components/toggle.webc) for the switch, [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/e8da04b2da6e0acccc15a13798ada5be32e94876/src/_includes/layouts/base.webc#L53) for storing the value of the switch, and [here](https://github.com/creativecomputingcookbook/cwp-11ty/blob/e8da04b2da6e0acccc15a13798ada5be32e94876/src/_includes/components/arduino-trinket-split.webc) for reading the value of the switch)
+- Tailwind is configured in [tailwind.config.js](tailwind.config.js).
+- Global CSS lives in `src/styles/`.
 
-## CSS
+## Assets and path prefix
 
-We use [TailwindCSS](https://tailwindcss.com). Knock yourself out with those class names... (Don't you hate how many class names they'd put on one element now?)
+- Static assets in `src/images/`, `src/styles/`, and `src/lib/` are pass-through copied (see [.eleventy.js](.eleventy.js)).
+- Use `/images/...` for image paths in templates and Markdown.
+- The site uses `pathPrefix: "cwp-11ty"` in [.eleventy.js](.eleventy.js); keep this in mind for absolute paths.
 
-## Tasks
+## Netlify build settings
 
-What needs to be done, in order, is:
+- Build command: `npm run build`
+- Publish directory: `_site`
+- Node version in [netlify.toml](netlify.toml) is 16.13.2
 
-1. While inheriting `_layouts/base.webc`, build the layouts with purely HTML components, according to Figma specifications. For this step you only need to fill in the components with sample properties, but remember to document what logic, if any, is required for each component! You can create a dummy page that inherits the layout to test it.
-2. Determine what the variables are in each layout, then structure the database so that it supplies those variables. (The database already exists, but it may be necessary to continuously improve it.)
-3. Add WebC and Alpine.js logic into the layouts. (If basic if-else-for is not enough, a [render function](https://www.11ty.dev/docs/languages/webc/#using-java-script-to-generate-content) would be helpful.)
-4. Modify `page.webc` so that it applies the correct layout and variables to each page in the database. [Computed Data](https://www.11ty.dev/docs/data-computed/) will be very useful here.
+If you update the required Node version, align `package.json` and [netlify.toml](netlify.toml).
+
+## Common gotchas
+
+- Do not edit `_site/` directly.
+- Avoid `@` and `:` shorthand in WebC + Alpine files.
+- Keep layouts and components in `_includes` to allow reuse.
+
+## Suggested tasks order (for new features)
+
+1. Build or update HTML structure in layouts/components.
+2. Decide data fields and update `src/_data/` accordingly.
+3. Add WebC and Alpine.js logic.
+4. Validate with `npm run validate`.
